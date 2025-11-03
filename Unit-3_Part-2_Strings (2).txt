@@ -1,0 +1,371 @@
+String:
+------
+A group of characters enclosed with double quotes is called a String.
+	Ex:
+			"aditya",
+			"Ramesh" etc......
+In C programming string can be defined like a charcter array.
+	Ex:
+		char arr_name[size];
+	
+	    char wish[20]={'h','e','l','l','o','\0'};
+		
+		char wish[]={'h','e','l','l','o','\0'};
+	
+	Runtime Initialization of char array:
+	-------------------------------------
+	scanf("%s",wish);
+================================================================
+1) Program to read and display a String.
+
+#include<stdio.h>
+int main()
+{
+	char item[10];
+	printf("Enter the Product Name\n");
+	scanf("%s",item);
+	printf("Product Name: %s",item);
+	return 0;
+}
+
+---------------------------------------------------------
+2) Program to print the character by charcter from the given string.
+
+#include<stdio.h>
+int main()
+{
+	char item[20];
+	int i;
+	printf("Enter the Item name\n");
+	scanf("%s",item);
+	
+	for(i=0;item[i]!='\0';i++)
+	{
+		printf("%c ",item[i]);
+	}
+	return 0;
+}
+----------------------------------------------------------------
+3) Program to find the length of the given string.
+
+#include<stdio.h>
+int main()
+{
+	char item[20];
+	int i;
+	printf("Enter the Item name\n");
+	scanf("%s",item);
+	int len=0;
+	
+	for(i=0;item[i]!='\0';i++)
+	{
+		len++;
+	}
+	printf("Length of the given String %s is: %d\n",item,len);
+	return 0;
+}
+--------------------------------------------------------------------------
+4) Program to find the number of uppercase and lowercase characters,digits and symbols count.
+'A' - 65
+'Z' - 90
+
+'a' - 97
+'z' - 122
+
+'0' - 49
+'9' - 57
+
+#include<stdio.h>
+int main()
+{
+	char item[20];
+	int i;
+	printf("Enter the Item Name\n");
+	scanf("%s",item);
+	int uCount=0,lCount=0,dCount=0,sCount=0;
+	
+	for(i=0;item[i]!='\0';i++)
+	{
+		if(item[i]>='A' && item[i]<='Z')
+		    uCount++;
+		else if(item[i]>='a' && item[i]<='z')
+		    lCount++;
+		else if(item[i]>='0' && item[i]<='9')
+		    dCount++;
+		else
+		    sCount++;
+	}
+	printf("Number of Upper Case Characters: %d\n",uCount);
+	printf("Number of Lower Case Characters: %d\n",lCount);
+	printf("Number of Digits: %d\n",dCount);
+	printf("Number of Symbols: %d\n",sCount);
+	return 0;
+}
+-------------------------------------------------------------------------------
+5) Program to find the Number of words in a given String.
+#include<stdio.h>
+int main()
+{
+	char name[50];
+	int word_count=0,i;
+	gets(name);
+	for(i=0;name[i]!='\0';i++)
+	{
+		if(name[i]==' ')
+		   word_count++;
+	}
+    printf("Total Number of Words: %d\n",word_count+1);
+	
+	return 0;
+}
+---------------------------------------------------------------------------
+Assignment:
+1) Program to find the number of Vowels and Consonants in a given String.
+   use gets()
+Input: Aditya
+Output:
+  Vowels: 3
+  Consonants: 3
+  
+  
+  
+  
+  
+2) Write a program to find the number of characters in each word in the given String.
+Input:
+	Aditya Engg College
+Output:
+	6
+	4
+	7
+	
+	
+	
+3) Write a Program to find the Number of vowels in each word.
+Input:
+	Aditya Engg College
+Output:
+	3
+	1
+	3
+
+-------------------------------------------------------------------------
+15-11-2024
+==========
+6) Program to print each word of the sentence in a new line. [Lab Program]
+Input:
+		The quick brown fox jumps over the lazy dog
+Output:
+The
+quick
+brown
+fox
+jumps
+over
+the
+lazy
+dog
+
+#include<stdio.h>
+int main()
+{
+	char  str[50];
+	char word[20];
+	int i,j=0;
+	printf("Enter a String\n");
+	gets(str);
+	for(i=0;str[i]!='\0';i++)
+	{
+		if(str[i]!=' ')
+		{
+			word[j]=str[i];
+			j++;
+		}
+		else
+		{
+			word[j]='\0';
+			printf("%s -> %d\n",word,j);
+			j=0;
+		}	
+	}
+	word[j]='\0';
+	printf("%s -> %d\n",word,j);
+	return 0;
+}
+--------------------------------------------------------------------
+7) Program to implement to copy a string. [Lab Program]
+Input:
+Aditya
+Output:
+Copied String is: Aditya
+
+#include<stdio.h>
+int main()
+{
+	char A[10];
+	char B[10];
+	int i;
+	printf("Enter the String\n");
+	gets(A);
+	for(i=0;A[i]!='\0';i++)
+	{
+		B[i]=A[i];
+	}
+	B[i]='\0';
+	printf("Given String: %s\n",A);
+	printf("Copied String: %s\n",B);
+	return 0;
+}
+
+--------------------------------------------------------------------
+8) Program to find the reverse of a String. [Lab Program]
+Input:
+BALARAM
+Output:
+MARALAB
+ 
+
+--------------------------------------------------------------------
+9) Program to concatenate two Strings. [Lab Program]
+Input:
+Ravi 
+Kumar
+Output:
+RaviKumar
+
+#include<stdio.h>
+int main()
+{
+	char A[30],B[30],C[50];
+	printf("Enter any two Strings\n");
+	gets(A);
+	gets(B);
+	int i,j=0;
+	for(i=0;A[i]!='\0';i++)
+	 {
+	 	C[j]=A[i];
+	 	j++;
+	}
+	C[j]=' ';
+	j++;
+	for(i=0;B[i]!='\0';i++)
+	{
+		C[j]=B[i];
+		j++;
+	}
+	C[j]='\0';
+	printf("First String %s: \n",A);
+	printf("Second String %s: \n",B);
+	printf("Concatenated String %s: \n",C);
+	return 0;  
+}
+
+---------------------------------------------------------------------
+10) Program to find the frequency of each digit in a given string.
+Input:
+12312
+Output:
+1 -> 2
+2 -> 2
+3 -> 1
+
+'0' -> 48 
+'1' -> 49
+'2' -> 50
+'3' -> 51
+
+if str[i] = '2';  
+then str[i] - 48 => 50 - 48 => 2
+
+if str[i]= '9';
+then str[i] - 48 => 57 - 48 => 9
+
+Program to find the sum of all the digits of a given String.
+Input:
+Thub@123
+Output:
+6
+
+#include<stdio.h>
+int main()
+{
+	char str[30];
+	int i;
+	printf("Enter any String\n");
+	gets(str);
+	int sum=0;
+	for(i=0;str[i]!='\0';i++)
+	{
+		if(str[i]>48 && str[i]<57)
+			{
+				sum=sum+(str[i]-48);
+			}
+	}
+	printf("%d",sum);
+	return 0;
+}
+
+
+----------------------------------------------------------------------
+11) Program to find the frequency of each character in a given String.
+Input:
+BALARAM
+Output:
+A -> 3
+B -> 1
+L -> 1
+M -> 1
+R -> 1
+
+
+----------------------------------------------------------------------
+12) Program to find the given strings are anagrams or not.
+In an anagram, the two words or phrases have the same letters in different orders. 
+Input:
+earth
+heart
+Output:
+Yes
+
+Input:
+listen
+silent
+Output:
+Yes
+
+
+--------------------------------------------------------------------------
+13) Program to find the given string is pangram or not.
+A string that contains all the alphabets from 'A' to 'Z' (or 'a' to 'z') is called a pangram.
+
+Input:
+The quick brown fox jumps over the lazy dog
+Output:
+pangram
+
+
+
+---------------------------------------------------------------------------
+Built-in functions:
+
+1) strlen()
+2) strrev()
+3) strcpy()
+4) strcmp()
+5) strstr()
+6) strcat()
+7) strlwr()
+8) strupr()
+
+
+
+
+
+
+
+
+
+
+
+
+

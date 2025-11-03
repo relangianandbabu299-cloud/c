@@ -1,0 +1,361 @@
+Pointers in C:
+==============
+Topics to be Covered:
+	1) Introduction
+	2) Operators used in Pointers
+	3) Declaration and Initialization
+	4) Pointer Arithmetic
+	5) Arrays with pointers
+	6) Call by values vs Call by Address
+	7) Dynamic Memory Allocation
+	8) Null Pointer
+	9) Dangling Pointer
+	10)Generic Pointer
+
+==============================================================================
+Introduction:
+============
+A pointer is a variable that stores the memory address of another variable.
+
+Key Operators in Pointers:
+-------------------------
+1) Address-of Operator (&): Gives the memory address of a variable.
+   Example: int *p = &x;
+
+2) Dereference Operator (*): Accesses the value at the address stored in the 
+   pointer.
+   Example: int value = *p;
+
+Declaration and Initialization of Pointers:
+-------------------------------------------
+#include <stdio.h>
+int main() 
+{
+    int x = 10;
+    int *ptr = &x;  // Pointer initialized with address of x
+    printf("Address of x: %p\n", ptr);  // %p for pointer address
+    printf("Value of x: %d\n", *ptr);  // Dereference to get value
+    return 0;
+}
+Explanation:
+	int *ptr declares a pointer to an integer.
+	ptr = &x stores the address of x in ptr.
+	*ptr accesses the value at that address.
+	
+---------------------------------------------------------------------------
+Program to print the addresses of variables and arrays declared in a program
+
+#include<stdio.h>
+int main()
+{
+	int  x=10,i;
+	printf("x = %d\n",x);
+	printf("Address of x  = %u\n",&x);
+	
+	char ch='A';
+	printf("Address of ch = %u\n",&ch);
+	
+	printf("Addresses of integer array elements are\n");
+	int arr[5]={11,22,33,44,55};
+	for(i=0;i<5;i++)
+	{
+		printf("%u ",&arr[i]);
+	}
+	
+	printf("Addresses of character array elements are\n");
+	char chrarr[3]={'H','i','\0'};
+	printf("\n");
+	for(i=0;i<2;i++)
+	{
+		printf("%u ",&chrarr[i]);
+	}
+	return 0;
+}
+Output:
+x = 10
+Address of x  = 6487624
+Address of ch = 6487623
+Addresses of integer array elements are
+6487600 6487604 6487608 6487612 6487616
+Addresses of character array elements are
+6487584 6487585
+-------------------------------------------------------------------------
+Syntax for declaration and initialization of pointer:
+----------------------------------------------------
+1) Declaration:
+	datatype  *pointer_variablename;
+2) Initialization:
+	pointer_variablename=&variable_name;
+Ex:
+	int x=101;
+	int *ptr;
+	ptr=&x;
+	
+#include<stdio.h>
+int main()
+{
+	int x=101;
+	int *ptr1;
+	ptr1=&x;
+	printf("%u %u\n",&x,ptr1);
+	printf("%d %d",x,*ptr1);
+	return 0;
+}
+Output:
+6487620 6487620
+101 101
+-----------------------------------------------------------
+#include<stdio.h>
+int main()
+{
+    int a=10,b=20;
+    int *x,*y;
+    x=&a;
+    y=&b;
+    printf("%d %d\n",a,b);
+    printf("%u %u\n",x,y);
+	printf("%d %d\n",*x,*y);
+	*x=30;
+	printf("%d %d\n",a,b);
+	return 0;
+}
+Output:
+10 20
+6487612 6487608
+10 20
+30 20
+-------------------------------------------------------------
+Note: 
+Storing the address of one data type in a pointer designed for another data type can lead to undefined behavior or incorrect memory access.
+
+i.e
+int x=10;
+char *ptr;
+ptr=&x;		//Not recommended.
+
+---------------------------------------------------------------
+Pointer Arithmetic:
+--------------------
+Pointer arithmetic refers to performing arithmetic operations like addition or subtraction on pointers. Since pointers store memory addresses, these operations move the pointer by the size of the data type it points to.
+
+1) Increment (ptr + 1): Moves the pointer to the next element of the data type.
+2) Decrement (ptr - 1): Moves the pointer to the previous element.
+3) Difference (ptr2 - ptr1): Calculates the number of elements between two 
+   pointers
+
+if ptr is points to the array then
+
+    (ptr+i) => Base Address of Array + (i*size_of_datatype)
+	
+For Example
+	int arr[]={10,20,30,40,50};
+	int *ptr;
+	ptr=arr;	// Pointer to the first element of arr
+	
+	if ptr= 1000		[Assume Base address of arr is 1000]
+
+	*(ptr+0) => 1000 + 0*4 => 1000 i.e value at 1000  => 10
+	*(ptr+1) => 1000 + 1*4 => 1004 i.e value at 1004  => 20
+	*(ptr+2) => 1000 + 2*4 => 1008 i.e value at 1008  => 30
+
+#include <stdio.h>
+int main() 
+{
+    int arr[] = {10, 20, 30, 40, 50};
+    int *ptr = arr;  // Pointer to the first element of arr
+
+    printf("Initial value: %d\n", *ptr);  // Output: 10
+
+    ptr++;  // Move to the next integer (adds sizeof(int) to the address)
+    printf("After increment: %d\n", *ptr);  // Output: 20
+
+    ptr += 2;  // Move forward by 2 more elements
+    printf("After adding 2: %d\n", *ptr);  // Output: 40
+
+    ptr--;  // Move back by 1 element
+    printf("After decrement: %d\n", *ptr);  // Output: 30
+
+    return 0;
+}
+
+Output:
+Initial value: 10
+After increment: 20
+After adding 2: 40
+After decrement: 30
+
+Explanation:
+	ptr++ moves the pointer from arr[0] to arr[1].
+	ptr += 2 moves it from arr[1] to arr[3].
+	ptr-- moves it back to arr[2].
+
+--------------------------------------------------------------------------
+Accessing of Array elements with pointers:
+-------------------------------------------
+In C, arrays and pointers are closely related. A pointer can be used to access and manipulate array elements because the array name itself acts as a pointer to the first element.
+
+Accessing elements: 
+	Using a pointer, array elements can be accessed by incrementing the pointer.
+Pointer arithmetic: 
+	Moving the pointer by 1 advances it to the next array element.
+	
+Example:
+
+#include <stdio.h>
+int main() 
+{
+    int arr[] = {10, 20, 30, 40, 50};
+    int *ptr = arr;  			// Pointer to the first element of arr
+
+    // Access array elements using the pointer
+    for (int i = 0; i < 5; i++) 
+	{
+        printf("Element %d: %d\n", i, *(ptr + i));
+    }
+
+    return 0;
+}
+Explanation:
+ptr = arr: ptr points to the first element (arr[0]).
+*(ptr + i): Accesses the ith element of the array by pointer arithmetic.
+Pointer arithmetic ensures that ptr + i moves to the next integer in memory.
+
+Output:
+Element 0: 10
+Element 1: 20
+Element 2: 30
+Element 3: 40
+Element 4: 50
+
+----------------------------------------------------------------------------
+Pointers with Character Array:
+Pointers can be used to access elements of a character array, which is often used to store strings. The pointer can traverse the array to access each character individually.
+
+#include <stdio.h>
+int main() 
+{
+    char str[] = "Hello, World!";
+    char *ptr = str;  				// Pointer to the first character of str
+
+    // Access each character using the pointer
+    while (*ptr != '\0') 
+	{  // '\0' marks the end of the string
+        printf("%c ", *ptr);  		// Print the character
+        ptr++;  					// Move to the next character
+    }
+
+    return 0;
+}
+
+Output:
+H e l l o ,   W o r l d !
+
+Explanation:
+ptr = str: ptr points to the first character 'H'.
+*ptr: Dereferences the pointer to get the current character.
+ptr++: Moves the pointer to the next character in the array.
+'\0': Indicates the end of the string.
+
+------------------------------------------------------------------------
+Parameter passing techniques:
+----------------------------
+Parameter passing techniques determine how arguments are passed to functions in programming.
+1. Pass by Value or Call by Value:
+---------------------------------
+A copy of the actual argument is passed to the function. Changes made inside the function do not affect the original variable.
+
+Ex: Program to find the swapping of two numbers using call by value 
+#include<stdio.h>
+void swap(int,int);
+void swap(int x,int y)
+{
+	int temp=x;
+	x=y;
+	y=temp;
+}
+int main()
+{
+	int a,b;
+	printf("Enter any two values\n");
+	scanf("%d%d",&a,&b);
+	printf("Before swapping a and b values\n");
+	printf("%d %d\n",a,b);
+	swap(a,b);			// Call by Value
+	printf("After Swapping of a and b values\n");
+	printf("%d %d\n",a,b);
+	return 0;
+}
+Output:
+Enter any two values
+10 20
+Before swapping a and b values
+10 20
+After Swapping of a and b values
+10 20
+
+Note:
+In Call by value whatever modification done on formal arguments will not shown effect on original arguments.
+
+----------------------------------------------------------------------------
+2. Pass by Address or Call by Address:
+--------------------------------------
+In pass by Address, the address of the variable is passed, allowing the function to modify the original variable.
+Ex: Program to find the swapping of two numbers using call by address.
+
+#include<stdio.h>
+void swap(int *,int *);
+void swap(int *x,int *y)
+{
+	int temp=*x;
+	*x=*y;
+	*y=temp;
+}
+int main()
+{
+	int a,b;
+	printf("Enter any two values\n");
+	scanf("%d%d",&a,&b);
+	printf("Before swapping a and b values\n");
+	printf("%d %d\n",a,b);
+	swap(&a,&b);		//Call by Address
+	printf("After Swapping of a and b values\n");
+	printf("%d %d\n",a,b);
+	return 0;
+}
+
+Output:
+Enter any two values
+10 20
+
+Before swapping a and b values
+10 20
+After Swapping of a and b values
+20 10
+
+Note:
+In Call by Address whatever modification done on formal arguments will shown that effect on Actual arguments.
+------------------------------------------------------------------------------
+
+
+
+
+
+		  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

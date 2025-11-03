@@ -1,0 +1,1330 @@
+UNIT-2_Part-2
+=============
+Agenda:
+	1) Control Statements and classification
+	2) Iterative Statements
+			i) 	for loop
+			ii) while loop
+			iii)do while loop
+	3) Working with nested loops
+	4) Working with break, continue
+	5) Working with goto
+-----------------------------------------------------------------------------------------
+Control Statements:
+The statements which are used to control the flow of execution of a program are called control statements.
+
+Classification of Control Statements:
+1) Conditional or Selective Statements
+     i) 	if
+	 ii)	if else
+	 iii)	if else if
+	 iv) 	nested if
+	 v) 	switch
+2) Iterative or Looping Statements:
+   If we want to execute a block of code repeatadely for some number times then we need to go for iterative statements.
+   i) 	for 
+   ii) 	while 
+   iii) do while
+
+for loop:
+=========
+In C programming, a for loop repeats a block of code a specific number of times. It consists of three parts:
+Initialization: Sets the loop control variable (e.g., int i = 0).
+Condition: The loop runs as long as this condition is true (e.g., i < 5).
+Increment/Decrement: Updates the loop control variable after each iteration (e.g., i++)
+
+Syntax:
+     for(initialization;condition;updation)
+	 {
+		body of the loop
+	 }
+
+The for loop follows a very structured approach where it begins with initializing a condition then checks the condition and in the end executes conditional statements followed by an updation of values.
+
+Initialization: 
+	This step initializes a loop control variable with an initial value that helps to progress the loop or helps in checking the condition. It acts as the index value when iterating an array or string.
+ 
+Check/Test Condition: 
+	This step of the for loop defines the condition that determines whether the loop should continue executing or not. The condition is checked before each iteration and if it is true then the iteration of the loop continues otherwise the loop is terminated.
+ 
+Body: 
+	It is the set of statements i.e. variables, functions, etc that is executed repeatedly till the condition is true. It is enclosed within curly braces { }.
+ 
+Updation: 
+	This specifies how the loop control variable should be updated after each iteration of the loop. Generally, it is the incrementation (variable++) or decrementation (variable–) of the loop control variable.
+
+Programs:
+=========
+Program-045:
+Write a program to print your name 10 times.
+
+Without Loops:
+==============
+#include<stdio.h>
+int main()
+{
+  printf("Srinu\n");
+  printf("Srinu\n");
+  printf("Srinu\n");
+  .....
+  printf("Srinu\n");
+  return 0;
+}
+
+By using for loop:
+=================
+#include<stdio.h>
+int main()
+{
+	int i;
+	for(i=1;i<=10;i++)
+	{
+		printf("First Year\n");
+	}
+	printf("Task Completed");
+  return 0;
+}
+
+
+--------------------------------------------------------------------------
+Program-046:
+Program to print all the numbers from 1 to 100.
+
+#include<stdio.h>
+int main()
+{
+  int i;
+  for(i=1;i<=100;i++)
+  {
+     printf("%d ",i);
+  }
+  return 0;
+}
+
+
+
+---------------------------------------------------------------------------
+Program-047:
+Program to print all the even numbers from 1 to 100.
+#include<stdio.h>
+int main()
+{
+  int i;
+  for(i=2;i<=100;i=i+2)
+  {
+     printf("%d ",i);
+  }
+  return 0;
+}
+
+or
+#include<stdio.h>
+int main()
+{
+  int i;
+  for(i=1;i<=100;i++)
+  {
+    if(i%2==0)
+	{
+      printf("%d ",i);
+	}
+  }
+  return 0;
+}
+program to print odd number:
+===========================
+
+#include<stdio.h>
+int main()
+{
+	int i;
+	for(i=1;i<=100;i=i+2)
+	{
+		printf("%d ",i);
+	}
+	return 0
+}
+
+---------------------------------------------------------------------------
+Program-048:
+Program to print all 4 multiple from 1 to n.
+#include<stdio.h>
+int main()
+{
+	int n,i;
+	scanf("%d",&n);
+	for(i=4;i<=n;i=i+4)
+	{
+		printf("%d ",i);
+	}
+	return 0;
+}
+
+--------------------------------------------------------------------------
+Program-049: [Solve]
+Program to find sum of n natural numbers.
+Input:
+5
+Output:
+15
+Explanation:
+  sum= 1 + 2 + 3 + 4 + 5 => 15
+
+#include<stdio.h>
+int main()
+{
+   int n,sum=0;
+   scanf("%d",&n);
+   int i;
+   for(i=1;i<=n;i++)
+   {
+       sum=sum+i;
+   }
+   printf("Sum = %d",sum);
+   return 0;
+}
+    Assume n=5;
+	i 	i<=n    sum=sum+i  i++
+	--------------------------
+	1	1<=5	sum=0+1=1   2
+	    2<=5	sum=1+2=3	3
+		3<=5	sum=3+3=6	4
+		4<=5	sum=6+4=10	5
+		5<=5	sum=10+5=15	6
+		6<=5 => Condition failed.
+	print the sum value. i.e 15.
+
+
+
+
+
+
+
+
+----------------------------------------------------------------------------
+Program-050:
+Program to find sum of squares n natural numbers.
+Assume:
+	n=5
+	then sum=1^2 + 2^2 + 3^2 + 4^2 + 5^2
+#include<stdio.h>
+int main()
+{
+   int n,sum=0;
+   scanf("%d",&n);
+   int i;
+   for(i=1;i<=n;i++)
+   {
+       sum=sum+(i*i);
+   }
+   printf("Sum of Squares of %d natural numbers = %d",n,sum);
+   return 0;
+}
+----------------------------------------------------------------------------
+Program-051:
+Program to find sum of squares even numbers from 1 to 10.
+Assume:
+	n=10
+	then sum= 2^2 + 4^2 + 6^2 +8^2 + 10^2
+
+
+
+----------------------------------------------------------------------------
+Program-052: [Solve]
+Program to find the factorial of a given number.
+Assume:
+	n=5
+	then factorial=5*4*3*2*1
+#include<stdio.h>
+int main()
+{
+	int n,prod=1;
+	scanf("%d",&n);
+	int i;
+	for(i=n;i>=1;i--)
+	{
+		prod=prod*i;
+	}
+	printf("Factorial of %d is %d",n,prod);
+	return 0;
+}
+
+through functions:
+==================
+
+
+---------------------------------------------------------------------------
+Program-053: [Solve]
+Program to find the value for the following expression.
+Assume:
+	n=5,x=2
+	then find the expression 1 + x^1 + x^2 + x^3 + x^4 +........+ x^n
+#include<stdio.h>
+#include<math.h>
+int main()
+{  //sum = 1+x^1+x^2+....+x^n
+	int n,x;
+	int sum=1;
+	scanf("%d%d",&x,&n);
+	int i;
+	for(i=1;i<=n;i++)
+	{
+		sum=sum+(int)pow(x,i);
+	}
+	printf("%d",sum);
+	
+	return 0;
+}
+
+
+---------------------------------------------------------------------------
+Program-054: [Solve]
+Program to find the value for the following expression.
+    1 - x + x^2 - x^3 + x^4 -........+(-1)^n*x^n
+
+
+
+
+
+---------------------------------------------------------------------------
+Program-055:
+Program to find the value for following expression.
+    1 + 1/x + 1/x^2 + 1/x^3 +......+ 1/x^n
+
+
+
+
+
+--------------------------------------------------------------------------
+Program-056:
+Program to find the value for following expression.
+    1 - 1/x + 1/x^2 - 1/x^3 +......+(-1)^n*1/x^n
+	
+	
+
+
+
+--------------------------------------------------------------------------
+Program-057:
+Program to evaluate the following expression
+    x^0 + x^2 + x^4 +....+ x^n
+
+
+
+
+
+------------------------------------------------------------------------
+Program-058:
+Program to print Kth Multiplication table upto m rows.
+#include<stdio.h>
+int main()
+{
+	int i,n,m;
+	scanf("%d %d",&m,&n);
+	for(i=1;i<=n;i++)
+	{
+		printf("%d X %d = %d\n",m,i,(m*i));
+	}
+	return 0;
+}
+Output:
+9 10
+
+	9 X 1 = 9
+	9 X 2 = 18
+	9 X 3 = 27
+	....
+	
+	9 X 10 = 90
+
+------------------------------------------------------------------------
+While loop:
+===========
+The while Loop is an entry-controlled loop in C programming language. This loop can be used to iterate a part of code while the given condition remains true.
+Syntax:
+    //initailization
+	
+	while(condition)
+	{
+	   block of code
+	   
+	   //updation
+	}
+
+
+Loop Structure:
+---------------
+1) Initialization: 
+In this step, we initialize the loop variable to some initial value. Initialization is not part of while loop syntax but it is essential when we are using some variable in the test expression
+ 
+2) Conditional Statement: 
+This is one of the most crucial steps as it decides whether the block in the while loop code will execute. The while loop body will be executed if and only the test condition defined in the conditional statement is true.
+ 
+3) Body: 
+It is the actual set of statements that will be executed till the specified condition is true. It is generally enclosed inside { } braces.
+ 
+4) Updation: 
+It is an expression that updates the value of the loop variable in each iteration. It is also not part of the syntax but we have to define it explicitly in the body of the loop.
+
+Practice:
+program to print the numbers from 1 to 10.
+#include<stdio.h>
+int main()
+{
+	int i=1;
+	while(i<=10)
+	{
+		printf("%d ",i);
+		
+		//i++;
+	}
+	printf("Task Completed");
+	return 0;
+}
+
+2) program to print nth table upto 12 rows.
+#include<stdio.h>
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	int i=1;
+	while(i<=10)
+	{
+		int a=i*n;
+		printf("%d x %d = %d\n",n,i,a);
+		i++;
+	}
+	printf("Task Completed");
+	return 0;
+}
+3) Program to print the digits of a given number.
+#include<stdio.h>
+int main()
+{
+	int n,rem;
+	scanf("%d",&n);
+	
+	while(n>0)
+	{
+		rem=n%10;
+		n=n/10;
+		printf("%d\n",rem);
+	}
+	return 0;
+}
+
+Input:
+2731
+Output:
+1
+3
+7
+2
+
+Assignment:
+1) Program to find the sum of digits of a given number
+Input:
+234
+Output:
+9
+Explanation:
+sum= 2 + 3 + 4 => 9
+
+
+2) Program to find the product of digits of a given number.
+Input:
+435
+Output:
+60
+Explanation:
+prod = 4*3*5 => 60
+
+
+3) Program to find the number of digits in a given number.
+Input:
+1234
+Output:
+4
+Explanation:
+Total No of digits in a given number is: 4
+
+#include<stdio.h>
+int findDigitsCount(int);   // function prototype
+
+int findDigitsCount(int n)  // function definition
+{
+	int digits=0;
+	while(n>0)
+	{
+		int rem=n%10;
+		digits++;
+		n=n/10;
+	}
+	return digits;
+}
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	int count=findDigitsCount(n);
+	printf("No of Digits of a given number %d is: %d",n,count);
+	return 0;
+}
+
+or
+
+#include<stdio.h>
+#include<math.h>
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	int digits= (int)log10(n)+1;
+	printf("No of digits of a given Number %d is: %d",n,digits);
+	return 0;
+}
+
+--------------------------------------------------------------------------------
+
+4) Program to find the difference between product of digits and sum of digits.
+Input;
+123
+Output:
+0
+Explanation:
+diff = product of digits - sum of digits
+	 = 6 - 6 => 0
+
+
+5) Program to find the number of even digits are there in the given number
+Input:
+2436
+Output:
+3
+Explanation: Total number of even digits in the given number are 2,4 and 6 i.e 3.
+
+
+6) Program to find the given number is equal digits number or not.
+Input1:
+1234
+Output1:
+YES
+Explanation:
+In the given number, even digits and odd digits have the same count hence print YES.
+
+Input2:
+1112
+Output2:
+NO
+Explanation:
+In the given number, even and odd digits doesn't have the same count hence print "NO".
+
+
+
+7) Program to find the number of zeros in the given number.
+Input:
+10001
+Output:
+3
+
+
+8) Program to find the given number is fancy number or not.
+A number is said to be fancy if all the digits of the given four digit number has same digits.
+Input1:
+9999
+Output1:
+Fancy
+Input2:
+1122
+Output2:
+Not a Fancy.
+
+
+
+9) Program to find the maximum digit in a given number.
+Input:
+2134
+Output:
+4
+
+
+10) Program to find the minimum digit in a given number.
+Input:
+2134
+Output:
+1
+
+================================================================================
+Program-059: [Solve]
+Program to print fibonacci series  upto given n values
+
+
+
+
+
+-----------------------------------------------------------------------
+Program-060: [Solve]
+Program to implement simple calculator using do while loop?
+
+
+
+
+
+
+-----------------------------------------------------------------------
+Program-061:
+Write a program to print the first 20 numbers of the Pell series.
+In mathematics, the Pell numbers are an infinite sequence of integers. The sequence of Pell numbers starts with 0 and 1, and then each Pell number is the sum of twice the previous Pell number and the Pell number before that
+
+Expected Output :
+The first 20 numbers of Pell series are:
+0 1 2 5 12 29 70 169 408 985 2378 5741 13860 33461 80782 195025 470832 1136689 2744210 6625109
+
+
+
+
+------------------------------------------------------------------------
+Program-062:
+Write a program to check whether a given number is a perfect cube or not.
+
+Expected Output :
+Input: 125
+Output: YES
+
+
+
+
+
+
+------------------------------------------------------------------------
+Program-063: [Solve]
+Write a program to check if a number is Authomorphic or not.
+
+Input:  76
+Output: The given number 76 is an Automorphic Number.
+
+
+
+
+------------------------------------------------------------------------
+Program-064: [Solve]
+Program to find the sum of the digits of a given number.
+Input: 1234
+Output:10
+#include<stdio.h>
+int main  ()
+{
+int no,s=0,rem;
+printf("Enter the number :");
+scanf("%d",&no);
+temp=no;
+while(no>0)
+{
+	rem=no%10;
+	s=rem+s;
+	no=no/10;
+}
+no=temp;
+printf("sum of the digits of %d is :%d",temp,s);
+return 0;
+}
+
+
+
+------------------------------------------------------------------------
+Program-065:
+Program to find the product of digits of a given number.
+
+Input: 123
+Output:6
+
+
+
+
+--------------------------------------------------------------------------
+Program-066:
+Program to find the given number is spy number or not.
+Spy Number:
+A spy number is a number where the sum of its digits equals the product of its digits.  
+For example, 1124 is a spy number, the sum of its digits is 1+1+2+4=8 and the product of its digits is 1*1*2*4=8
+
+Input: 22
+Output: YES
+
+
+
+
+
+-----------------------------------------------------------------------------
+Program-067: [Solve]
+Program to find the reverse of a given number.
+
+Input: 123
+Output:321
+#include<stdio.h>
+int reverse(int);
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	int rev=reverse(n);
+	printf("%d",rev);
+	return 0;
+}
+int reverse(int n)
+{   int rem,sum=0;
+	while(n>0)
+	{
+		rem=n%10;
+		sum=sum*10+rem;
+		n=n/10;
+	}
+	return sum;
+}
+
+-----------------------------------------------------------------------------
+Program-068: [Solve] 
+Program to find the given number is palindrome or not.
+Palindrome: Reverse of the given number is equal to number itself is called Palindrome
+
+Input: 323
+Output: YES
+
+Input: 123
+Output: NO
+
+#include<stdio.h>
+int reverse(int);
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	int rev=reverse(n);
+	printf("Reverse Number = %d\n",rev);
+	if(n==rev)
+	{
+		printf("PALINDROME");
+	}
+	else
+	{
+		printf("NOT A PALINDROME");
+	}
+	return 0;
+}
+int reverse(int n)
+{   int rem,sum=0;
+	while(n>0)
+	{
+		rem=n%10;
+		sum=sum*10+rem;
+		n=n/10;
+	}
+	return sum;
+}
+------------------------------------------------------------------------------
+Program-069:
+Write a program to find the given number is neon number or not.
+Neon number:
+A neon number is a positive integer, which is equal to the sum of the digits of its square. For example, 9 is a neon number, because 9 squared = 81, and the sum of the digits 8 + 1 = 9, which is the same as the original number.
+
+Input:
+Output:
+
+
+
+
+
+--------------------------------------------------------------------------------
+Program-070:
+Write a program to check whether a given number is Abundant or not.
+An abundant number or excessive number is a number for which the sum of its proper divisors is greater than the number.
+
+Input: 18
+Output: YES
+
+
+
+
+--------------------------------------------------------------------------------
+Program-071: [Solve]
+Write a program to check whether a given number is Armstrong number or not.
+Armstrong Number:
+A number is thought of as an Armstrong number if the sum of its own digits raised to the power number of digits gives the number itself.
+
+Input: 153
+Output: YES
+Explanation: 1^3+5^3+3^3 = 1+125+27 = 153
+
+Input: 1634
+Output: YES
+Explanation: 1^4 + 6^4 + 3^4 + 4^4 => 1634
+
+//Armstrong number:
+// 153 => 1^3 + 5^3 + 3^3 => 1+125+27 => 153
+// 371 => 3^3 + 7^3 + 1^3 => 27 + 343 + 1 => 371
+//9 = 9^1 => 9
+//1634 => 1^4 + 6^4 + 3^4 + 4^4 => 1634
+#include<stdio.h>
+#include<math.h>
+int findArmStrongCalculation(int);
+int main()
+{
+	int n,res;
+	scanf("%d",&n);
+	res=findArmStrongCalculation(n);
+	if(n==res)
+	  printf("Given Number %d is Armstrong Number",n);
+	else
+	  printf("Given Number %d is Not a Armstrong Number",n);
+	return 0;
+}
+int findArmStrongCalculation(int n)
+{
+	int digits=(int)log10(n)+1;
+	int rem,sum=0;
+	while(n>0)
+	{
+		rem=n%10;
+		sum=sum+(int)pow(rem,digits);
+		n=n/10;
+	}
+	return sum;
+}
+
+
+
+
+---------------------------------------------------------------------------------
+Program-072:
+Write a program to check whether a given number is Deficient or not.
+A deficient number or defective number is a number n for which the sum of divisors of n is less than 2n Equivalently, it is a number for which the sum of proper divisors (or aliquot sum) is less than n. 
+For example, the proper divisors of 8 are 1, 2, and 4, and their sum is less than 8, so 8 is deficient.
+
+Input: 15
+Output: YES
+
+
+
+
+
+---------------------------------------------------------------------------------
+Program-073:
+Write a program to check if a given number is circular prime or not.
+
+Input a Number: 1193
+The given number is a circular prime Number.
+
+
+
+--------------------------------------------------------------------------------
+do while loop:
+-------------
+In C programming, a do-while loop is a type of loop that ensures the body of the loop is executed at least once, regardless of whether the loop condition is true or false. The condition is checked after the loop body is executed.
+
+Syntax:
+        //loop variable initailization
+        do
+		{
+		   //body of the loop
+		   
+		   //update the looping variable
+		}while(condition);
+
+Key Points:
+===========
+Execution at least once: 
+	The loop body will always execute at least once, even if the condition is initially false.
+Condition check: 
+	After executing the loop body, the condition is checked. If it's true, the loop continues to execute; if false, the loop terminates.
+Semicolon: 
+	The while condition in a do-while loop ends with a semicolon.
+
+Programs:
+---------
+Program to print the numbers from 1 to n using do while loop.
+Program-077:
+FileName: printNumbers.C 
+#include<stdio.h>
+int main()
+{
+	int n;
+	scanf("%d",&n);
+	
+	int i=1;
+	do
+	{
+		printf("%d ",i);
+		i++;
+	}while(i<=n);
+	printf("Task completed");
+}
+
+-----------------------------------------------------------------------------------
+Program to implement the simple calculator using do while loop?
+
+Program-078
+FileName: SimpleCalculator.C
+
+Expected Output:
+----------------
+1 - Addition
+2 - Subtraction
+3 - Multiplication
+4 - Division
+5 - Modulous
+Enter your choice
+1
+Enter any two numbers
+10 20
+Sum = 30
+Do you want to continue...(Y/N)?
+Y
+1 - Addition
+2 - Subtraction
+3 - Multiplication
+4 - Division
+5 - Modulous
+Enter your choice
+
+Code:
+=====
+#include<stdio.h>
+int main()
+{
+	int option,num1,num2,result;
+	char choice;
+	do
+	{
+		printf("1. Addition\n2. Subtraction\n3. Mulitiplication\n4. Division\n5. Mod\n");
+		printf("Enter your Option(1-5)\n");
+		scanf("%d",&option);
+		printf("Enter any two numbers\n");
+		scanf("%d%d",&num1,&num2);
+		
+		switch(option)
+		{
+			case 1:
+					result=num1+num2;
+					printf("Sum = %d\n",result);
+					break;
+			case 2:
+					result=num1-num2;
+					printf("Diff = %d\n",result);
+					break;
+			case 3:
+					result=num1*num2;
+					printf("Product = %d\n",result);
+					break;
+			case 4:
+					if(num2!=0)
+					{
+					   result=num1/num2;
+					   printf("Division = %d\n",result);
+				    }
+					else
+					   printf("Division is not Possible\n");
+					break;
+			case 5:
+					if(num2!=0)
+					{
+						result=num1%num2;
+						printf("Mod = %d\n",result);
+					}
+					else
+					   printf("Mod is not possible\n");
+					break;
+			default:
+					printf("Enter a valid optioin\n");
+					break;
+		}
+		fflush(stdin);
+		printf("Do you want to continue...(Y/N)?\n");
+		scanf("%c",&choice);
+		
+	}while(choice=='Y' || choice=='y');
+	printf("Thank you for using my simple Calculator\n");
+	return 0;
+}
+-------------------------------------------------------------------------------------
+Pattern Programs:
+=================
+Working with Nested Loops:
+
+
+
+
+
+
+
+Working with break and continue:
+===============================
+break: break is a unconditional statement or jumping statement which is used to exit from a loop.
+Continue: It is used to skip the statements in the current iteration and control goes to next iteration.
+
+Break:
+Program-079:
+FileName: BreakDemo.C 
+
+#include<stdio.h>
+int main()
+{
+	int i,n;
+	scanf("%d",&n);
+	printf("Break Demo\n");
+	for(i=1;i<=n;i++)
+	{
+		if(i==5)
+		   break;
+		printf("%d ",i);
+	}
+	printf("\nTask Completed");
+	return 0;
+}
+
+Input:
+10
+Output:
+Break Demo
+1 2 3 4
+Task Completed
+
+Continue:
+Program-080:
+FileName: ContinueDemo.C 
+
+#include<stdio.h>
+int main()
+{
+	int i,n;
+	scanf("%d",&n);
+	printf("Continue Demo\n");
+	for(i=1;i<=n;i++)
+	{
+		if(i==5)
+		   continue;
+		printf("%d ",i);
+	}
+	printf("\nTask Completed");
+	return 0;
+}
+Input:
+10
+Output:
+Continue Demo
+1 2 3 4 6 7 8 9 10
+Task Completed
+
+
+==========================================================================
+Nested Loops:
+-------------
+One loop is written inside the another loop is called nested loops. In C, this allows for repeated execution of a block of code within another loop, meaning the inner loop will be executed multiple times for each iteration of the outer loop.
+
+Syntax:
+		for(initailization;condition;incr/decr)      ---> Outer Loop
+		{
+		     for(initailization;condition;incr/decr) ---> Inner Loop
+			 {
+			      .......
+			     //inner block statements
+			 }
+			 //Outer block statements
+		}
+
+Program-081:
+FileName: NestedloopDemo1.C 
+
+#include<stdio.h>
+int main()
+{
+	int i,j;
+	
+	for(i=1;i<=5;i++)
+	{
+		for(j=1;j<=5;j++)
+		{
+			printf("%d - %d\n",i,j);
+		}
+		printf("-------------\n");
+	}
+}
+Output:
+1 - 1
+1 - 2
+1 - 3
+1 - 4
+1 - 5
+-------------
+2 - 1
+2 - 2
+2 - 3
+2 - 4
+2 - 5
+-------------
+3 - 1
+3 - 2
+3 - 3
+3 - 4
+3 - 5
+-------------
+4 - 1
+4 - 2
+4 - 3
+4 - 4
+4 - 5
+-------------
+5 - 1
+.....
+
+-----------------------------------------------------------------------
+Working with goto statement:
+----------------------------
+The goto statement in C provides an unconditional jump to a labeled statement within the same function. It can disrupt the normal flow of execution by jumping directly to another part of the code, usually specified by a label.
+
+Syntax:
+	goto label;
+	...
+	label: 
+		// Code to be executed when the goto jumps here
+
+Example:
+#include <stdio.h>
+int main() {
+    int i = 0;
+
+    loop:  			// label definition
+        printf("i = %d\n", i);
+        i++;
+
+        if (i < 5) {
+            goto loop;  // jump back to the label 'loop'
+        }
+
+    printf("Exited loop\n");
+    return 0;
+}
+Output:
+i = 0
+i = 1
+i = 2
+i = 3
+i = 4
+Exited loop
+
+Explanation:
+In this example, the goto statement transfers control back to the label loop, repeating the block of code until the value of i reaches 5.
+---------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Function:
+========
+ A block of code that can be used to perform a specific task is called a function.
+ Syntax:
+       return_type functionname([arguments...])
+	   {
+	       //Block of code
+	   }
+  Note:
+   return_type will tells you what type of value to be return from fuction.
+   
+Examples:
+1)    void wish()
+      {
+	     printf("Good Afternoon\n");
+	  }
+	  
+2)	  void dispalyAge(int age)
+	  {
+	     printf("Hi! your age is %d\n",age);
+	  }
+
+3)	  void add(int x,int y)
+	  {
+	      printf(" Sum = %d",(x+y));
+	  }
+
+4)	  int sum(int x,int y)
+	  {
+	      return x+y;
+	  }
+
+5)    double addition(double x,double y)
+	  {
+	      return x+y;
+	  }
+Practice Programs:
+==================
+Program-074:
+FileName: functionDemo1.C 
+
+#include<stdio.h>
+int main()   //function
+{
+    wish();
+    printf("Control Comes from wish function\n");
+    wish();
+	return 0;
+}
+void wish()
+{
+	printf("Hello World\n");
+}
+
+-----------------------------------------------------------------------------
+Program to perform arithmetic operations using functions without return type.
+
+Program-075:
+FileName: functionDemo2.C 
+
+#include<stdio.h>
+void addition(int,int);
+void subtraction(int,int);
+void multiplication(int,int);
+void division(int,int);
+int main()
+{
+	int x,y;
+	scanf("%d%d",&x,&y);
+	addition(x,y);
+	subtraction(x,y);
+	multiplication(x,y);
+	division(x,y);
+	return 0;
+}
+void division(int m,int n)
+{
+	if(n>0)
+	{
+		int p=m/n;
+		printf("Division = %d\n",p);
+	}
+	else
+	{
+		printf("Division is not possible");
+	}
+}
+void multiplication(int m,int n)
+{
+	int mul=m*n;
+	printf("Multiplication = %d\n",mul);
+}
+void subtraction(int m,int n)
+{
+	int diff=m-n;
+	printf("Difference = %d\n",diff);
+}
+void addition(int m,int n)
+{
+	int sum=m+n;
+	printf("Sum = %d\n",sum);
+}
+
+Output:
+20 10
+Sum = 30
+Difference = 10
+Multiplication = 200
+Division = 2
+
+------------------------------------------------------------------------------------
+Program to perform Arithmetic Operations using functions with return type.
+
+Program-076:
+FileName: functionDemo3.C 
+
+#include<stdio.h>
+int addition(int,int);
+int subtraction(int,int);
+int multiplication(int,int);
+int division(int,int);
+int main()
+{
+	int x,y;
+	scanf("%d%d",&x,&y);
+	int res1=addition(x,y);
+	int res2=subtraction(x,y);
+	int res3=multiplication(x,y);
+	int res4=division(x,y);
+	printf("Sum = %d\n",res1);
+	printf("Difference = %d\n",res2);
+	printf("Multiplication = %d\n",res3);
+	printf("Division = %d\n",res4);
+	return 0;
+}
+int division(int m,int n)
+{
+	return m/n;
+}
+int multiplication(int m,int n)
+{
+	int mul=m*n;
+	return mul;
+}
+int subtraction(int m,int n)
+{
+	int diff=m-n;
+	return diff;
+}
+int addition(int m,int n)
+{
+	int sum=m+n;
+	return sum;
+}
+
+Output:
+25 26
+Sum = 51
+Difference = -1
+Multiplication = 650
+Division = 0
+
+----------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+

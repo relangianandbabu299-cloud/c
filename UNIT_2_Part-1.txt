@@ -1,0 +1,1331 @@
+UNIT_2_Part-1:
+
+Agenda:
+	1) Control Statements and its classification
+	2) Conditional Statements
+		a) Simple if
+		b) if else
+		c) if else if
+		d) nested if
+		e) switch
+
+---------------------------------------------------------------------------------
+Control Statements:
+The statements which are used to control the flow of execution of a program are called control statements.
+Control Statements are classified into 2 types
+1) Conditional Statements
+      i) simple if
+	  ii) if else
+	  iii)if else if
+	  iv) nested if
+	  v) switch
+	  
+2) Looping Statements
+     i) for 
+	 ii)while
+	 iii)do while
+
+3) Jumping Statements or Unconditional Statements
+	i) break
+	ii)continue
+	iii)goto
+	
+Conditional Statements:
+=======================
+1) simple if:
+    if the condition is true then only the block of code associated with that condition will be executed.
+   Syntax:
+        if(condition)
+		{
+		   //block of code.  // it executed only when the condition is true
+		}
+
+2) if else:
+   if the condition is true then the true block will execute other wise false block will execute.
+
+   Syntax:
+       if(condition)
+       {
+	   
+	     //true block
+       }	   
+	   else
+	   {
+	     //false block
+	   }
+Practice:
+#include<stdio.h>
+int main()
+{
+	int a=6,b=15;
+	if(a>b)
+	{
+		printf("a is bigger than b");
+	}
+	else
+	{
+		printf("b is bigger than a");
+	}
+	printf("Task completed");
+	return 0;
+}
+
+1) Write a program to find the given number is even or odd.  [Solve]
+Program-016:
+FileName: EvenorOdd.C 
+
+Code:
+#include<stdio.h>
+int main()
+{
+   int n;
+   printf("Enter any number\n");
+   scanf("%d",&n);
+   if(n%2==0)
+    {
+	  printf("%d is a Even Number\n",n);
+	}
+   else
+   {
+      printf("%d is a Odd Number\n",n);
+   }
+   return 0;
+}
+
+----------------------------------------------------------------------------
+2) Write a program to find the given number is positive or not.
+Program-017:
+FileName: PositiveOrNot.c 
+
+#include<stdio.h>
+int main()
+{
+   int n;
+   
+   scanf("%d",&n);
+   
+   if(n>0){
+     printf("%d is a positive number",n);
+	 }
+   else{
+     printf("%d is a negative number",n);
+   }
+}
+
+
+----------------------------------------------------------------------------
+3) Write a program that checks if a person is eligible to vote based on their age (must 
+   be 18 or older). [Solve]
+	Input:
+	25
+	Output:
+	You are Eligible for Voting.
+
+Program-018
+FileName: VotingEligibility.C
+
+#include<stdio.h>
+int main()
+{
+	int age;
+	
+	printf("Enter your Age:\n");
+	scanf("%d",&age);
+	
+	if(age>=18)
+	{
+		printf("Hi! You are eligible for Voting\n");
+		printf("Thank you for using my applicaiton\n");
+	}
+	else
+	{
+		printf("Sorry! You are not eligible for Voting\n");
+		printf("You need to wait %d more years to get the vote\n",18-age);
+	}
+	
+	return 0;
+}
+
+
+
+----------------------------------------------------------------------------
+4) Write a program that checks whether a triangle is valid or not based on the angles provided (sum of angles should be 180 degrees).
+   Input:
+   45 45 90
+   Output:
+   Valid Triangle
+   
+Program-019
+FileName: ValidTriangle1.C 
+
+#include<stdio.h>
+int main()
+{
+	float a,b,c,sum;
+	
+	printf("Enter angles of the Triangle\n");
+	scanf("%f%f%f",&a,&b,&c);
+	sum=a+b+c;
+	if(sum==180)
+	{
+		printf("It is a Valid Triangle");
+	}
+	else
+	{
+		printf("It's not a Valid Triangle");
+	}
+	return 0;
+}
+
+
+-----------------------------------------------------------------------------
+5) Write a C program to list the speeds of all the qualified racers in a race. 
+Take 3 racers speed  as an input and find the racer is qualified or not.
+Note: If a racer is said to be qualified the speed of racer is greater than  the average speed of the race. [Solve]
+Explanation:
+============
+          150 250 200
+		  
+		  avg=150+250+200/3 => 200
+		  
+		  Output:
+		      250
+
+Program-020
+FileName: QualifiedRacers.C 
+#include<stdio.h>
+int main()
+{
+	int r1,r2,r3;
+	float avg;
+	
+	scanf("%d%d%d",&r1,&r2,&r3);
+	
+	avg=(r1+r2+r3)/3;
+	printf("Average speed is: %.2f\n",avg);
+	printf("Qualified Racers Speeds are:\n");
+	
+	if(r1>avg)
+	  {
+	  	printf("%d\n",r1);
+	  }
+	if(r2>avg)
+	  {
+	  	printf("%d\n",r2);
+	  }
+	if(r3>avg)
+	{
+		printf("%d\n",r3);
+	}
+	return 0;
+}
+
+
+Output:
+248
+247
+292
+Average speed is: 262.00
+Qualified Racers Speeds are:
+292
+
+------------------------------------------------------------------------------
+6) Write a program to check if a given number falls within a specified range (e.g., 
+   between 10 and 50). [Solve]
+Program-019
+FileName: Range.C 
+
+
+
+
+--------------------------------------------------------------------------------
+7) Write a program that checks if a number is divisible by both 5 and 11 or not.
+Program-020
+FileName: Divisibleby5and11.C 
+
+#include<stdio.h>
+int main()
+{
+   int n;
+   
+   scanf("%d",&n);
+   
+   if(n%5==0 && n%11==0)
+   {
+      printf("%d is divisible by both 5 and 11",n);
+   }
+   else
+   {
+      printf("%d is not divisible by both 5 and 11",n);
+   }
+}
+
+
+--------------------------------------------------------------------------------
+8) Create a program that takes a character as input and checks whether it is uppercase 
+   or lowercase. [Solve]
+   Input:
+   a
+   Output:
+   Lowercase
+Explanation:
+     Input:
+				'U' 	=> UpperCase
+				'i'		=> Lowercase
+				'A' 	=> UpperCase
+	UpperCase Characters:		
+	    'A' - 65
+		'B' - 66
+		'C' - 67
+		......
+		'Y' - 89
+		'Z' - 90
+	Lowercase Characters:
+	    'a' - 97
+		'b' - 98
+		....
+		'z' - 122
+	Digits:
+	    '0' - 48
+		'1' - 49
+		...
+		'9' - 57
+		
+			
+Program-021
+FileName: UpperorLowerCase.C  
+#include<stdio.h>
+int main()
+{
+	char ch;
+	scanf("%c",&ch);
+	//Assume the input contains only Alphabets
+	if(ch>='A' && ch<='Z')
+    {
+    	printf("%c is a Uppercase Character\n",ch);
+	}
+	else
+	{
+		printf("%c is a Lowercase Character\n",ch);
+	}
+	return 0;
+}
+Input:
+U 
+Output:
+U is a Uppercase Character
+
+----------------------------------------------------------------------------------
+9) Program to input sides of a triangle and check whether triangle is valid or not.
+	Input:
+		2
+		3
+		4
+	Output:
+		Valid
+Hint:
+A triangle is valid if sum of its two sides is greater than the third side. 
+If three sides are a, b and c, then three conditions should be met. 
+  1. a + b > c 
+  2. a + c > b 
+  3. b + c > a
+
+Program-022
+FileName: ValidTriangle2.C 
+
+#include<stdio.h>
+int main()
+{
+  int a,b,c;
+  
+  scanf("%d%d%d",&a,&b,&c);
+  
+  if(a+b>c && a+c>b && b+c>a)
+  {
+     printf("Valid Triangle");
+  }
+  else
+  {
+     printf("Invalid Triangle");
+  }
+}
+  
+-------------------------------------------------------------------------------
+Working with if else if:
+------------------------
+If we want to check for multiple conditions on the value of a single variable then we have to go for if else if statement. An if-else if statement in C is used to evaluate multiple conditions. 
+
+It checks conditions one by one, and the first true condition executes its corresponding code block. 
+
+If none of the conditions are true, the else block (if present) will run. 
+
+Only one block is executed in the entire structure.
+
+Syntax:
+======
+    if(condition1)
+	{
+	   //block of Code
+	}
+	else if(condition2)
+	{
+	   //block of code
+	}
+	else if(condition3)
+	{
+	  //block of code
+	}
+	.........
+	else if(condition-n)
+	{
+	   //block of code
+	}
+	else
+	{
+	   //default case
+	}
+
+10)Write a program to display the given digit(0 to 9) in words as follows [Solve]
+		Input:	9
+		Output: Nine
+Program-023
+FileName: DigitInWords.C 
+	
+#include<stdio.h>
+int main()
+{
+	int n;
+	printf("Enter a digit\n");
+	scanf("%d",&n);
+	
+	if(n==0)
+	{
+		printf("ZERO\n");
+	}
+	else if(n==1)
+	{
+		printf("ONE\n");
+	}
+	else if(n==2)
+	{
+		printf("TWO\n");
+	}
+	else if(n==3)
+	{
+		printf("THREE\n");
+	}
+	else if(n==4)
+	{
+		printf("FOUR\n");
+	}
+	else if(n==5)
+	{
+		printf("FIVE\n");
+	}
+	else if(n==6)
+	{
+		printf("SIX\n");
+	}
+	else if(n==7)
+	{
+		printf("SEVEN\n");
+	}
+	else if(n==8)
+	{
+		printf("EIGHT\n");
+	}
+	else if(n==9)
+	{
+		printf("NINE\n");
+	}
+	else
+	{
+		printf("Enter a Valid Digit(0 - 9 Only)\n");
+	}
+	printf("Task Completed");
+	return 0;
+}	
+Output:
+Case=1:
+Enter a digit
+5
+FIVE
+Task Completed
+
+Case-2:
+Enter a digit
+10
+Enter a Valid Digit(0 - 9 Only)
+Task Completed
+
+-------------------------------------------------------------------------------
+11)Program to check whether a triangle is equilatoral, Isosceles or Scalence.
+Input:
+	2
+	3
+	4
+Output:
+	Scalence
+
+Hint:
+Equilatoral 	-> All the sides of the Triangle are equal
+Isosceles 		-> Any two sides of the Triangle are equal
+Scalence 		-> All the sides of the Triangle are different
+
+Program-024
+FileName: TriangleType.C
+
+
+
+
+
+------------------------------------------------------------------------------
+12)Write a Program to print the color name by taking the Color code as input.
+   V -> Violet
+   I -> Indigo
+   B -> Blue
+   G -> Green
+   Y -> Yellow
+   O -> Orange
+   R -> Red
+   Input:
+   G
+   Output:
+   Green
+Note: Implement by using both if else if and switch case.
+Program-025
+FileName: FindColor.C 
+
+#include<stdio.h>
+int main()
+{
+   char ch;
+   scanf("%c",&ch);
+   
+   if(ch=='V' || ch=='v')
+		printf("Violet\n");
+   else if(ch=='I' || ch=='i')
+		printf("Indigo\n");
+   else if(ch=='B' || ch=='b')
+		printf("Blue\n");
+   else if(ch=='G' || ch=='g')
+		printf("Green\n");
+   else if(ch=='Y' || ch=='y')
+		printf("Yellow\n");
+   else if(ch=='O' || ch=='o')
+		printf("Orange\n");
+   else if(ch=='R' || ch=='r')
+		printf("Red\n");
+   else
+		printf("Enter a valid color code\n");
+
+   return 0;
+}
+
+-------------------------------------------------------------------------
+13)Write a program to read temperature in centigrade and display a suitable message according to temperature state below: [Solve]
+		Temp < 0 then Freezing weather
+		Temp 0-10 then Very Cold weather
+		Temp 10-20 then Cold weather
+		Temp 20-30 then Normal in Temp
+		Temp 30-40 then Its Hot
+		Temp >=40 then Its Very Hot
+
+Explanation:
+		Assume the temp=35;  => Its Hot
+		
+		if(temp < 0)
+		   printf("Freezing Weather");
+		else if(temp>=0 && temp<=10)
+		   printf("Very Cold Weather");
+		else if(temp>10 && temp<=20)
+		   printf("Cold Weather");
+		else if(temp>20 && temp<=30)
+		   printf("Normal temp");
+		else if(temp>30 && temp<=40)
+		   printf("Its Hot");
+		else 
+		   printf("Tis very Hot");
+		
+Program-026
+FileName: DisplayTemprature.C 
+
+
+
+
+
+-------------------------------------------------------------------------
+14)Write a program to display season by taking the input as month.
+	Assume: 
+		3, 4, 5 			– Summer
+		6, 7, 8, 9 			– Rainy
+		10, 11, 12, 1, 2 	- Winter
+	
+	Input:	9
+	Output: Rainy
+
+		  
+
+
+
+---------------------------------------------------------------------------
+15)Program to input basic salary of an employee and calculate its gross salary according to following.
+Basic Salary <=10000 	==> HRA=20%, DA=80%
+Basic Salary <=20000    ==> HRA=25%, DA=90%
+Basic Salary >20000     ==> HRA=30%, DA=95%
+
+Program-028
+FileName: FindGrossSalary.C 
+#include<stdio.h>
+int main()
+{
+	int  salary;
+	double hra,da,gs;
+	scanf("%d",&salary);
+	if(salary<=10000)
+	{
+		hra=0.2*salary;
+		da=0.80*salary;
+	}
+	else if(salary>10000 && salary<=20000)
+	{
+		hra=0.25*salary;
+		da=0.9*salary;
+	}
+	else
+	{
+		hra=0.3*salary;
+		da=0.95*salary;
+	}
+	gs=salary+hra+da;
+	printf("Basic Salary = %d\n",salary);
+	printf("HRA = %.2lf\n",hra);
+	printf("DA = %.2lf\n",da);
+	printf("Gross Salary = %.2lf",gs);
+	return 0;
+	
+}
+
+-----------------------------------------------------------------------------
+16)Program to input electricity unit charges and calculate total electricity bill according to the given condition: [Solve]
+for first 50 units Rs - 0.50/unit
+for next 100 units Rs - 0.75/unit
+for next 100 units Rs - 1.20/unit
+for units above 250 Rs - 1.50/unit
+An additional surcharge of 20% is added to the bill.
+
+Input: 
+150
+Output:
+120 
+
+150 Units => 50 X 0.50 + 100 x 0. 75 => 25 + 75 => 100
+
+175 Units => 50 X 0.50 + 100 X 0.75 + 25 X 1.20 => 25 + 75 + 30 => 130
+
+
+270 Units => 50 X 0.50 + 100 X 0.75 + 100 X 1.20 + 20 X 1.50 => .... 
+
+Program-029
+FileName: FindElectricityBill.C 
+#include<stdio.h>
+int main()
+{
+  int units;
+  double bill,surcharge,tot_bill;
+  
+  scanf("%d",&units);
+  
+  if(units<=50)
+  {
+     bill=units*0.50;
+  }
+  else if(units>50 && units<=150)
+  {
+     bill  = 50 * 0.50 + (units-50) * 0.75;
+  }
+  else if(units>150 && units<=250)
+  {
+     bill=50*0.50 + 100 * 0.75 + (units-150) * 1.20;
+  }
+  else
+  {
+    bill=50*0.50 + 100 * 0.75 +  100*1.20 + (units-250)*1.50;
+  }
+  
+  tot_bill = bill + 0.2*bill;
+  
+  printf("No of Units = %d\n",units);
+  printf("Bill = %.2lf\n",bill);
+  printf("Net Bill = %.2lf\n",tot_bill);
+  
+  return 0;
+}
+
+----------------------------------------------------------------------------------
+17)Program to implement simple calculator by using switch case.
+Input:
+Enter any two Numbers
+20 10
+1) + - Addition
+2) - - Subtraction
+3) * - Multiplication
+4) / - Division
+5) % - Modulous
+Enter your Choice
++
+
+Sum of 20 and 10 is: 30
+
+Program-030
+FileName: SimpleCalculator.C 
+#include<stdio.h>
+int  main()
+{
+	int n1,n2,res;
+	char op;
+	printf("+ - Addition\n- - Subtraction\n* - Multiplication\n/ - Division\n%% - Modulus\n");
+	printf("Enter your Choice\n");
+	scanf("%c",&op);
+	printf("Enter any two numbers\n");
+	scanf("%d%d",&n1,&n2);
+	switch(op)
+	{
+		case '+':
+				res=n1+n2;
+				break;
+		case '-':
+				res=n1-n2;
+				break;
+		case '*':
+				res=n1*n2;
+				break;
+		case '/':
+				if(n2!=0)
+				{
+					res=n1/n2;
+				}
+				else
+				{
+					printf("Division is not possible");
+					res=0;
+				}
+				break;
+		case '%':
+				if(n2!=0)
+				{
+					res=n1%n2;
+				}
+				else
+				{
+					printf("Modulus is not possible");
+					res=0;
+				}
+				break;
+		default:
+				printf("Enter a valid Operator\n");
+				break;
+	}
+	printf("Result = %d\n",res);
+	return 0;
+}
+
+Output:
+=======
++ - Addition
+- - Subtraction
+* - Multiplication
+/ - Division
+% - Modulus
+Enter your Choice
+*
+Enter any two numbers
+10 20
+Result = 200
+----------------------------------------------------------------------------------
+18)Write a program to find the roots of a Quadratic Equations. [Solve]
+Note:
+    Assume the equation is ax^2 + bx + c=0 then find the (descriminent)d =(b*b - 4*a*c)
+	 if   d = 0	 => Roots are equal and print the roots.
+		  d >0  => Roots are Real Values.
+		  d < 0	 => Roots are Imaginary.
+Equation:    ax^2 + bx +c = 0
+
+         roots = -b +- sqrt(b^2 - 4ac)
+		         ---------------------
+				       2a
+
+Program-031
+FileName: RootsofQuadraticEquation.C 
+#include<stdio.h>
+#include<math.h>
+int main()
+{
+	double a,b,c;
+	double d,r1,r2;
+	scanf("%lf%lf%lf",&a,&b,&c);  //Reading of input
+	d=b*b-4*a*c;  				 //decriminent value
+	if(d==0)
+	{       
+		printf("Roots are Equal\n");
+		r1=-b/(2*a);
+		r2=-b/(2*a);
+	}
+	else if(d>0)
+	{
+		printf("Roots are Real Numbers\n");
+		r1=(-b+sqrt(d))/(2*a);
+		r2=(-b-sqrt(d))/(2*a);
+	}
+	else 
+	{
+		printf("Roots are imaginary\n");
+	}
+	
+	printf("Root1 = %.2lf\n",r1);
+	printf("Root2 = %.2lf\n",r2);
+	
+   return 0;
+}
+
+---------------------------------------------------------------------------------
+Grading System:
+Write a program to accept a student's marks and determine the grade using if-else if. 
+The grading criteria are:
+Marks >= 90: 
+	Grade A
+Marks >= 80: 
+	Grade B
+Marks >= 70: 
+	Grade C
+Marks >= 60: 
+	Grade D
+Marks < 60: 
+	Grade F
+
+Program-032:
+FileName: FindGrade.C 
+
+
+
+---------------------------------------------------------------------------------------------
+Body Mass Index (BMI) Calculator:
+Write a program to calculate the BMI of a person and display their weight category using if-else if. The categories are:
+	BMI < 18.5: Underweight
+	18.5 <= BMI < 24.9: Normal weight
+	25 <= BMI < 29.9: Overweight
+	BMI >= 30: Obesity
+Note:
+	Formula: BMI = Weight * Height;
+
+Program-033:
+FileName: FindBMI.C 
+
+
+
+
+----------------------------------------------------------------------------------------
+Discount Calculation:
+Write a program that calculates the discount based on the purchase amount:
+	If the purchase amount is greater than $500, apply a 20% discount.
+	If the purchase amount is between $300 and $500, apply a 10% discount.
+	If the purchase amount is less than $300, no discount is applied.
+
+Program-034:
+FileName: FindDiscount.C 
+
+
+
+
+-------------------------------------------------------------------------------------------
+Traffic Light System:
+Write a program to simulate a traffic light system using if-else if. Depending on the light color input (Red, Yellow, Green), display the action for the driver (Stop, Slow down, Go).
+
+Program-035:
+FileName: TrafficLight.C 
+
+
+
+-------------------------------------------------------------------------------------------
+Day of the Week:
+Write a program that accepts a number (1-7) from the user and prints the corresponding day of the week using switch case. For example, 1 for Sunday, 2 for Monday, etc.
+
+Program-036:
+FileName: DayOftheWeek.C 
+
+
+
+---------------------------------------------------------------------------------------------
+Menu-Driven Program for Temperature Conversion:
+Write a program that provides a menu to convert temperature between Celsius, Fahrenheit, and Kelvin. The user should choose from a menu (1 for Celsius to Fahrenheit, 2 for Fahrenheit to Celsius, 3 for Celsius to Kelvin, etc.), and the program should perform the appropriate conversion using switch case.
+Input:
+1. Celsius to Fahrenheit
+2. Fahrenheit to Celsius
+3. Celsius to Kelvin
+Enter you Choice:
+2
+Enter the Fahrenheit Value
+34
+
+Output:
+Print Celsius converted Value.
+
+
+    F = (C X 9/5)+32
+	C = (F-32) X 5/9
+	K = C + 273.15
+
+
+
+Program-037
+FileName: TemperatureConversion.C 
+#include<stdio.h>
+int main()
+{
+	double C,F,K;
+    int option;	
+	printf("1. Celsius to Fahrenheit\n2. Fahrenheit to Celsius\n
+	3. Celsius to Kelvin\n");
+	printf("Enter your choice(1 - 3)\n");
+	scanf("%d",&option);
+	
+	switch(option)
+	{
+		case 1:
+			    printf("Enter the Celsius Value\n");
+			    scanf("%lf",&C);
+			    // F = (C * 9/5)+32
+			    F=(double)(C*9)/5 + 32;
+			    printf("C = %.2lf and F = %.2lf\n",C,F);
+			    break;
+		case 2:
+			    printf("Enter the Fahrenheit value\n");
+			    scanf("%lf",&F);
+			    C = (F-32) * 5.0/9;  
+				printf("F = %.2lf and C = %.2lf\n",F,C);
+				break;
+		case 3:
+			    printf("Enter the Celsius value\n");
+			    scanf("%lf",&C);
+			    K=C+273.15;
+			    printf("C = %.2lf and K = %.2lf",C,K);
+			    break;
+		default:
+			    printf("Enter a valid Option\n");
+			    break;
+	
+	}
+}
+
+
+------------------------------------------------------------------------------------------------
+Working with Nested If:
+Check Eligibility for Voting and Senior Citizen Benefits
+This example checks if a person is eligible to vote and if they are also a senior citizen using nested if.
+
+Program-038:
+FileName: CheckforVoterEligibility.C 
+
+
+
+---------------------------------------------------------------------------------------
+Triangle Type Based on Side Lengths
+This example checks if the three sides form a valid triangle, and if they do, it further checks if the triangle is equilateral, isosceles, or scalene using nested if.
+
+Program-039:
+FileName: TypeofTriangle.C 
+
+
+
+
+------------------------------------------------------------------------------------
+Check for Leap Year
+Program to check the given year is leap year or not.
+
+Program-040:
+FileName: LeapYearorNot.C 
+
+
+
+
+
+--------------------------------------------------------------------------------
+Date: 12-09-2024
+=================
+1) Simple if
+    if(condition)
+	{
+	   //block of code to be execute if the condition is true.
+	}
+2) if else
+      if(condition)
+	  {
+	    //block of code will execute if the condition is true.
+	  }
+	  else
+	  {
+	    //block of code will execute if the condition is false
+	  }
+	
+3) if else if:
+
+   if(condition1)
+   {
+      //block of code will execute if the condition1 is true
+   }
+   else if(condition2)
+   {
+     //block of code will execute if the condition2 is true.
+   }
+   else if(condition3)
+   {
+   
+   }
+   ........
+   else if(condition-n)
+   {
+   
+   }
+   else
+   {
+     //block of code will execute if any of the condition not met.
+   }
+	
+4) nested if:
+   if you write an if statement in another if statements such type of statements are called nested if.
+ Syntax:
+ -------
+             if(condition1)  //Outer If
+			 {
+			      if(condition2) //Inner If
+				  {
+				      if(condition3)  // Inner If
+					  {
+					    .....
+					  }
+				  }
+			 }
+			 else
+			 {
+			     if(condition4)
+				 {
+				 }
+				 else
+				 {
+				 }
+		   }
+
+---------------------------------------------
+Practice Prog:
+Program to find the biggest of three numbers.
+
+Program-041:
+FileName: BiggestofThreeNums.C 
+#include<stdio.h>
+int main()
+{
+	int a,b,c;
+	
+	scanf("%d%d%d",&a,&b,&c);
+	if(a>b)
+	{
+		if(a>c)
+		  {
+		  	printf("%d is bigger",a);
+		  }
+		else
+		{
+			printf("%d is bigger",c);
+		}
+	}
+	else
+	{
+		if(b>c)
+		{
+			printf("%d is bigger",b);
+		}
+		else
+		{
+			printf("%d is bigger",c);
+		}
+	}
+	
+	return 0;
+}
+
+
+---------------------------------------------------------------------------------------------
+Date: 13-09-2024
+=================
+Switch:
+=======
+The switch statement in C is used to perform different actions based on different conditions. 
+
+It's an alternative to using multiple if-else statements when you have many conditions based on the value of a single variable. 
+
+The switch evaluates the variable and executes the corresponding block of code that matches the value.
+
+Syntax:
+=======
+      switch(expression/variable)
+	  {
+	     case label1:
+				statements;
+				break;
+		 case label2:
+				statements;
+				break;
+		 case label3:
+				statements;
+				break;
+		 ........
+		 
+		 case labeln:
+				statements;
+				break;
+		 default:
+				statements;
+				break;
+	  }
+
+How It Works:
+=============
+1) The expression inside the switch is evaluated.
+2) The value of the expression is compared with the constants provided in each case.
+3) If a match is found, the code block associated with that case is executed.
+4) The break statement ends the switch statement. If break is not used, the execution will continue to the next case (known as fall-through behavior).
+5) If no matching case is found, the default block (if present) is executed.
+
+Rules Followed in C Switch Case:
+================================
+1) Only Integer and Character Values Allowed:
+
+2) The expression in a switch must evaluate to an integer or character value. Floating-point and strings are not allowed.
+
+3) Case Labels Must Be Constant and Unique:
+
+4) Variables are not allowed in case labels.
+
+5) Break Statement: The break statement is used to exit the switch once a matching case is 
+   executed. Without break, the code will continue executing the next case even if the value does not match (fall-through).
+
+6) Default Case: The default case is optional and is executed when none of the other case values 
+   match. It acts like a catch-all for unhandled values.
+
+7) Fall-Through Behavior:
+   In C, if there is no break after a case, the program continues executing the next case. This is known as fall-through behavior and can be used intentionally if multiple cases share the same code block.
+
+Example:
+=======
+Program to print the week day name based on the day number.
+Assumption: 1 - sunday , 2 - Monday, .....,7- Saturday
+
+Input:
+2
+Output:
+Monday
+
+Program-042:
+FileName: WeekDayName.C 
+
+
+#include<stdio.h>
+int main()
+{
+	int day_num;
+	scanf("%d",&day_num);
+	
+	switch(day_num)
+	{
+		case 1:
+			printf("Sunday");
+			break;
+		case 2:
+			printf("Monday");
+			break;
+		case 3:
+			printf("Tuesday");
+			break;
+		case 4:
+			printf("Wednsday");
+			break;
+		case 5:
+			printf("Thursday");
+			break;
+		case 6:
+			printf("Friday");
+			break;
+		case 7:
+			printf("Saturday");
+			break;
+		default:
+			printf("Enter a valid week day number(1-7)");
+			break;
+	}
+	printf("Task Completed");
+	return 0;
+}
+
+
+
+------------------------------------------------------------------------------------
+Programs on Switch Case:
+-----------------------
+Traffic Light System:
+Write a program to simulate a traffic light system using if-else if. Depending on the light color input (Red, Yellow, Green), display the action for the driver (Stop, Slow down, Go).
+
+Program-043:
+FileName: TrafficLight.C 
+
+
+#include<stdio.h>
+int main()
+{                           
+	char color_Code;
+	
+	scanf("%c",&color_Code);
+	switch(color_Code)
+	{
+		case 'R':
+		case 'r':
+			printf("STOP......");
+			break;
+		case 'Y':
+		case 'y':
+			printf("SLOW DOWN.....");
+			break;
+		case 'G':
+		case 'g':
+			printf("GO......");
+			break;
+		default:
+			printf("Enter Valid Color Code");
+			break;
+	}
+	return 0;
+}
+
+----------------------------------------------------------
+
+Write a program to display season by taking the input as month.
+	Assume: 
+		3, 4, 5 			– Summer
+		6, 7, 8, 9 			– Rainy
+		10, 11, 12, 1, 2 	- Winter
+	
+	Input:	9
+	Output: Rainy
+
+Program-043
+FileName: PrintSeasons.C 
+ #include<stdio.h>
+ int main(){
+    int season;
+	printf("give a no");
+	scanf("%d",&season);
+	switch(season){
+	case 3:
+	case 4:
+	case 5:
+	       printf("summer");
+		   break;
+	case 6:
+	case 7:
+	case 8:
+	case 9:
+	       printf("rainy");
+		   break;
+    case 10:
+	case 11:
+	case 12:
+	case 1:
+	case 2:
+	      printf("winter");
+		  break;
+    default :
+	    printf("give a valid number");
+	}
+	 printf("task completed");
+	 return 0;
+}
+
+--------------------------------------------------------------------
+Write a Program to print the color name by taking the Color code as input.
+   V -> Violet
+   I -> Indigo
+   B -> Blue
+   G -> Green
+   Y -> Yellow
+   O -> Orange
+   R -> Red
+   Input:
+   G
+   Output:
+   Green
+Note: Implement by using both if else if and switch case.
+
+Program-044
+FileName: FindColor.C 
+
+By using Switch Case:
+=====================
+#include<stdio.h>
+int main()
+{
+	char code;
+	scanf("%c",&code);
+	switch(code)
+	{
+		case 'V':
+		case 'v':
+			printf("Violet");
+			break;
+		
+		case 'I':
+		case 'i':
+			printf("Indigo");
+			break;
+		case 'B':
+		case 'b':
+			printf("Blue");
+			break;
+		case 'G':
+		case 'g':
+			printf("Green");
+			break;
+		case 'Y':
+		case 'y':
+			printf("Yellow");
+			break;
+		case 'O':
+			printf("Orange");
+			break;
+		case 'R':
+		case 'r':
+			printf("Red");
+			break;
+		default:
+			printf("Enter a valid Color Code");
+			break;
+	}
+	return 0;
+}
+
+-----------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
